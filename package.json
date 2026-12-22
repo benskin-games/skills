@@ -1,0 +1,10 @@
+{
+  "name": "@benskin-games/skills",
+  "version": "0.1.0",
+  "description": "Every agent skill the Benskin repositories use, installed with one npx command.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": { "benskin-skills": "bin/install.mjs" },
+  "engines": { "node": ">=22" }
+}

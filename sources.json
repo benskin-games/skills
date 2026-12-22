@@ -1,0 +1,12 @@
+[
+  {
+    "source": "vaam-apps/aa-ssdlc",
+    "ref": "cfcc207991bb1f7773ed9ca0d569353c81237eb5",
+    "skills": ["*"]
+  },
+  {
+    "source": "apollographql/skills",
+    "ref": "7bb6475737811c4e20d6cee177d582b091ad44e0",
+    "skills": ["rust-best-practices"]
+  }
+]
