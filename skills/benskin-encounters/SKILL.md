@@ -1,6 +1,6 @@
 ---
 name: benskin-encounters
-description: How to add or change an encounter in Benskin, meaning a police check, a bandit posing as a client, a client who flees without paying, or anything that touches the rider's money. Load before you edit crates/sim, data/tariffs.toml or a decision the player makes on the road.
+description: How to add or change an encounter in Benskin, meaning a police check, a bandit posing as a client, a client who flees without paying or gets off a rough ride, or anything that touches the rider's money. Load before you edit crates/sim, data/tariffs.toml or a decision the player makes on the road.
 license: Apache-2.0
 ---
 
@@ -26,6 +26,13 @@ engine, so that thousands of days run in one second.
 3. Add the encounter to `day.rs`, so the simulated riders meet it.
 4. Run `just ride 5000`. Compare the riders before and after your change.
 5. Then build the scene in `crates/game`. It calls the rule and never copies it.
+
+## Client comfort
+
+- A client feels sudden vertical jolts. Only hard ones count.
+- A bad road and a careless driver together lose the client. A bad road alone never does.
+- The client complains first and withholds the tip. Then the client gets off and pays nothing.
+- Each client has a patience of their own.
 
 ## Money rules
 
