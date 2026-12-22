@@ -19,6 +19,8 @@
 
 ## Installer
 
-`npx --yes github:benskin-games/skills#<ref> [--dry-run]` runs `npx skills add` once per
+`npx --yes https://github.com/benskin-games/skills/archive/<commit>.tar.gz [--dry-run]` runs `npx skills add` once per
 source. It installs for Claude Code and Codex, and writes no lock file. Each `ref` in
 `sources.json` is a full commit SHA; the installer refuses anything else.
+
+Use the archive, not `github:benskin-games/skills`: npm 10 fails on the short form.

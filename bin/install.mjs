@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Installs the skills of this repository and of sources.json into the current repository.
-// Usage: npx --yes github:benskin-games/skills#<ref> [--dry-run]
+// Usage: npx --yes https://github.com/benskin-games/skills/archive/<commit>.tar.gz [--dry-run]
 
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
