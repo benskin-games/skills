@@ -25,7 +25,8 @@ no model: any machine can run it, and the same input gives the same result.
 
 ## Budgets
 
-Proposed until gate 2 measures them on the reference phone.
+The game holds 60 frames per second on the reference phone. These limits are proposed until
+gate 1 measures them there.
 
 | Object | Triangles |
 |---|---|
@@ -33,7 +34,7 @@ Proposed until gate 2 measures them on the reference phone.
 | A character | 4,000 |
 | A building | 2,000 |
 | A prop | 500 |
-| Everything on screen | 100,000 |
+| Everything on screen, lowest tier | 60,000 |
 
 All objects share the palette texture. A new texture needs a reason in the pull request.
 
