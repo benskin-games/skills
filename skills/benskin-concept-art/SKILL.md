@@ -22,7 +22,8 @@ Photography agent judges it. A person approves it. No agent judges its own work.
 2. Describe the subject, the view and the light. Do not name a living artist, a brand or a
    real person.
 3. Generate it with the provider named in the recipe. Keep every try outside git.
-4. Upload the best try as a draft release, and link it in the pull request.
+4. Commit the try that a person chose as `concepts/<recipe name>.png`, in the pull request of
+   its recipe.
 
 ## Judge the colours
 

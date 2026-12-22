@@ -12,7 +12,7 @@ skills with `node bin/install.mjs`.
 
 Rules of this repository that override the skills:
 
-1. No generated file enters git. Do not commit installed skills or `skills-lock.json`, even
+1. No build output enters git. Do not commit installed skills or `skills-lock.json`, even
    where `aa-ssdlc` says to. The SHA in `sources.json` is the pin.
 2. Outside skills are installed, never copied here.
 3. A change to a skill updates `docs/reference/skills.md` in the same pull request.
