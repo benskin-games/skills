@@ -21,7 +21,7 @@ no model: any machine can run it, and the same input gives the same result.
 3. Call Meshy's image-to-3D. Two tries at most, then ask a person.
 4. Clean the mesh with the merged script: scale, origin on the ground, triangle budget, palette.
 5. Render it from four sides, by day and by night. The Photography agent judges the colours.
-6. Upload the mesh to a draft release. Never commit it.
+6. Commit the mesh that a person chose as `models/<recipe name>.glb` in `benskin-assets`.
 
 ## Budgets
 
