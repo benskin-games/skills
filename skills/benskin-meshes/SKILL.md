@@ -31,7 +31,8 @@ are limits, not goals, and they differ by level of quality:
 - **The light copy** is for phones, which must hold 60 frames per second. Keep it light.
 - **The detailed file** is for ordinary computers.
 - **The finest file**, `<name>-fine.glb`, is for a computer with a strong graphics card. Make it from
-  the detailed original. It never enters the package for phones.
+  the detailed original. It enters the package for phones only where a phone shows it on its
+  highest level, as with vehicles.
 
 Spend triangles on round things, edges, frames, folds and whatever shows on the outline. Spend none
 on flat faces that nobody sees.
