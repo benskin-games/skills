@@ -6,8 +6,8 @@
 |---|---|
 | [`benskin-no-generated-files`](../../skills/benskin-no-generated-files/SKILL.md) | What may enter git, where output goes, and the check |
 | [`benskin-encounters`](../../skills/benskin-encounters/SKILL.md) | Police checks, bandits, fleeing clients and money |
-| [`benskin-concept-art`](../../skills/benskin-concept-art/SKILL.md) | Concept images, palette, colour checks, promotional clips |
-| [`benskin-meshes`](../../skills/benskin-meshes/SKILL.md) | Meshy, Blender, triangle budgets |
+| [`benskin-concept-art`](../../skills/benskin-concept-art/SKILL.md) | Concept images, the look of the game, palette, colour checks, promotional clips |
+| [`benskin-meshes`](../../skills/benskin-meshes/SKILL.md) | Meshy, Blender, the three files of a model, surfaces |
 | [`benskin-story`](../../skills/benskin-story/SKILL.md) | Dialogue, jokes and places, in French and English |
 
 ## From other repositories
