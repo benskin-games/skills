@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Fails when git tracks a generated, binary or oversized file. Node standard library only.
+// Fails when git tracks build output, an unknown binary or an oversized file. Images, 3D models
+// and sounds are allowed, made by AI or not. Node standard library only.
 // Usage: node check-vcs.mjs   (from anywhere inside the repository)
 
 import { execFileSync } from 'node:child_process';
@@ -7,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 
 const MAX_BYTES = 200_000;
+const MAX_MEDIA_BYTES = 10_000_000;
 const SYMLINK = '120000';
 const LOCK_FILES = new Set([
   'Cargo.lock', 'bun.lock', 'bun.lockb', 'gradle.lockfile', 'mise.lock', 'package-lock.json',
@@ -15,16 +17,21 @@ const LOCK_FILES = new Set([
 ]);
 const OUTPUT_FOLDERS = ['.agents/skills', '.claude/skills', '.gradle', 'DerivedData', '__pycache__',
   'build', 'dist', 'node_modules', 'target'];
-const OUTPUT_TYPES = new Set(['.aab', '.apk', '.blend', '.dll', '.dylib', '.exe', '.fbx', '.gif', '.glb',
-  '.gltf', '.ico', '.ipa', '.jar', '.jpeg', '.jpg', '.ktx2', '.mp3', '.mp4', '.obj', '.ogg', '.pdf',
-  '.png', '.pyc', '.so', '.wasm', '.wav', '.webm', '.webp', '.zip']);
+const OUTPUT_TYPES = new Set(['.aab', '.apk', '.dll', '.dylib', '.exe', '.ipa', '.jar', '.msi', '.pdb',
+  '.pyc', '.so', '.wasm', '.zip']);
+const MEDIA_TYPES = new Set(['.blend', '.fbx', '.gif', '.glb', '.gltf', '.ico', '.jpeg', '.jpg', '.ktx2',
+  '.mp3', '.mp4', '.obj', '.ogg', '.png', '.wav', '.webm', '.webp']);
 const MARKER = /@generated\b|\b(auto-?|code )?generated\b.*\bdo not edit\b/i;
 
 export function problem(path, content) {
   const folder = OUTPUT_FOLDERS.find((f) => `/${path}`.includes(`/${f}/`));
   if (folder) return `inside the output folder ${folder}`;
   if (LOCK_FILES.has(basename(path))) return 'a lock file';
-  if (OUTPUT_TYPES.has(extname(path).toLowerCase())) return `a ${extname(path)} file`;
+  const type = extname(path).toLowerCase();
+  if (OUTPUT_TYPES.has(type)) return `a ${type} file`;
+  if (MEDIA_TYPES.has(type)) {
+    return content.length > MAX_MEDIA_BYTES ? `${content.length} bytes, over ${MAX_MEDIA_BYTES}` : undefined;
+  }
   if (content.length > MAX_BYTES) return `${content.length} bytes, over ${MAX_BYTES}`;
   if (content.includes(0)) return 'a binary file';
   const head = content.toString('utf8').split('\n', 5).join('\n');
