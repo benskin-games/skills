@@ -25,18 +25,20 @@ no model: any machine can run it, and the same input gives the same result.
 
 ## Budgets
 
-The game holds 60 frames per second on the reference phone. These limits are proposed until
-gate 1 measures them there.
+The limits for each kind of model are in `docs/reference/budgets.md` of the `benskin` repository. They
+are limits, not goals, and they differ by level of quality:
 
-| Object | Triangles |
-|---|---|
-| The bike and its rider | 8,000 |
-| A character | 4,000 |
-| A building | 2,000 |
-| A prop | 500 |
-| Everything on screen, lowest tier | 60,000 |
+- **The light copy** is for phones, which must hold 60 frames per second. Keep it light.
+- **The detailed file** is for ordinary computers.
+- **The finest file**, `<name>-fine.glb`, is for a computer with a strong graphics card. Make it from
+  the detailed original. It never enters the package for phones.
 
-All objects share the palette texture. A new texture needs a reason in the pull request.
+Spend triangles on round things, edges, frames, folds and whatever shows on the outline. Spend none
+on flat faces that nobody sees.
+
+A model has a surface of its own: a picture with grain, wear and dirt, and relief where light can
+show it. Its colours start from the palette. No model shows facets, stands sunk in another thing, or
+changes its shape while the camera comes closer.
 
 ## Providers to avoid
 

@@ -11,14 +11,21 @@ Photography agent judges it. A person approves it. No agent judges its own work.
 
 ## Style
 
-- Low-poly shapes, flat colours, no photographic texture.
+- The game is not low-poly. Shapes are round and rich in detail, near to real things but with
+  the charm of our own world. No square or pointed outline, and no facets.
+- Show what each surface is made of, such as the grain of wood. Show how it aged: worn paint, rust
+  where water runs, red dust at the foot of a wall, moss where it stays damp.
+- No plain flat colours and no surface that looks new, unless the subject is new.
+- A recipe from before this rule says "Low-poly" in its `style`. Keep it, because it records how
+  the image was made. Do not copy that line into a new recipe.
 - One shared palette, in `style/palette.toml`. A new colour needs a pull request of its own.
 - A shape reads at 64 pixels high, because most phones here are small.
 - Characters are people with charm, not caricatures of a people.
 
 ## Make an image
 
-1. Copy an existing recipe in `recipes/concepts/`. One recipe is one image.
+1. Copy an existing recipe in `recipes/concepts/`, and write its `style` from the rules above. One
+   recipe is one image.
 2. Describe the subject, the view and the light. Do not name a living artist, a brand or a
    real person.
 3. Generate it with the provider named in the recipe. Keep every try outside git.
